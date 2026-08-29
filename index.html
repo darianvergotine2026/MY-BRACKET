@@ -21,6 +21,7 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
                 "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
             overflow-x: hidden;
+            padding-bottom: 80px;
         }
 
         /* Glassmorphism styles */
@@ -233,6 +234,15 @@
 
         .form-footer button:hover {
             opacity: 0.8;
+        }
+
+        /* Modal Styles */
+        [id*="Modal"] {
+            display: none !important;
+        }
+
+        [id*="Modal"][style*="flex"] {
+            display: flex !important;
         }
 
         /* Dashboard Styles */
@@ -861,6 +871,34 @@
             font-size: 13px;
         }
 
+        /* Footer Styles */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .footer p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .footer p:hover {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s ease;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .navbar {
@@ -889,6 +927,7 @@
         @media (max-width: 480px) {
             body {
                 padding: 0;
+                padding-bottom: 80px;
             }
 
             .auth-container {
@@ -897,6 +936,14 @@
 
             .auth-glass {
                 padding: 20px;
+            }
+
+            .footer {
+                padding: 16px;
+            }
+
+            .footer p {
+                font-size: 12px;
             }
 
             .auth-title {
@@ -985,11 +1032,15 @@
                 <!-- CTA Buttons -->
                 <div class="landing-cta">
                     <button class="cta-primary" onclick="goToAuth()">Start Creating Now</button>
-                    <button class="cta-secondary" onclick="demoLogin()">Try Demo Account</button>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with love by Darian Vergotine (Still in progress...)</p>
+    </footer>
 
     <!-- Auth Page -->
     <div id="authPage" class="auth-container">
@@ -1101,19 +1152,19 @@
                     </div>
                     <div class="stats-grid">
                         <div class="glass stat-card">
-                            <div class="stat-value">0</div>
+                            <div class="stat-value" id="projectCount">0</div>
                             <div class="stat-label">Projects</div>
                         </div>
                         <div class="glass stat-card">
-                            <div class="stat-value">0</div>
+                            <div class="stat-value" id="taskCount">0</div>
                             <div class="stat-label">Tasks</div>
                         </div>
                         <div class="glass stat-card">
-                            <div class="stat-value">0</div>
+                            <div class="stat-value" id="noteCount">0</div>
                             <div class="stat-label">Notes</div>
                         </div>
                         <div class="glass stat-card">
-                            <div class="stat-value">0</div>
+                            <div class="stat-value" id="uploadCount">0</div>
                             <div class="stat-label">Uploads</div>
                         </div>
                     </div>
@@ -1125,9 +1176,10 @@
                 <div class="glass tab-content-card">
                     <div class="tab-header">
                         <h2>Projects</h2>
-                        <button class="glass-btn" onclick="addProject()">+ New Project</button>
+                        <button class="glass-btn" onclick="openProjectModal()">+ New Project</button>
                     </div>
-                    <div class="empty-state">
+                    <div id="projectsList" style="margin-top: 20px;"></div>
+                    <div class="empty-state" id="projectsEmpty">
                         <p>No projects yet. Create your first project!</p>
                     </div>
                 </div>
@@ -1138,9 +1190,10 @@
                 <div class="glass tab-content-card">
                     <div class="tab-header">
                         <h2>Tasks</h2>
-                        <button class="glass-btn" onclick="addTask()">+ New Task</button>
+                        <button class="glass-btn" onclick="openTaskModal()">+ New Task</button>
                     </div>
-                    <div class="empty-state">
+                    <div id="tasksList" style="margin-top: 20px;"></div>
+                    <div class="empty-state" id="tasksEmpty">
                         <p>No tasks yet. Create your first task!</p>
                     </div>
                 </div>
@@ -1151,9 +1204,10 @@
                 <div class="glass tab-content-card">
                     <div class="tab-header">
                         <h2>Notes</h2>
-                        <button class="glass-btn" onclick="addNote()">+ New Note</button>
+                        <button class="glass-btn" onclick="openNoteModal()">+ New Note</button>
                     </div>
-                    <div class="empty-state">
+                    <div id="notesList" style="margin-top: 20px;"></div>
+                    <div class="empty-state" id="notesEmpty">
                         <p>No notes yet. Create your first note!</p>
                     </div>
                 </div>
@@ -1188,11 +1242,58 @@
         </div>
     </div>
 
+    <!-- Project Modal -->
+    <div id="projectModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass" style="padding: 30px; border-radius: 16px; width: 90%; max-width: 500px;">
+            <h2 style="color: white; margin-bottom: 20px;">Create Project</h2>
+            <input type="text" id="projectName" class="glass-input" placeholder="Project Name" style="margin-bottom: 15px;">
+            <textarea id="projectDesc" class="glass-input" placeholder="Project Description" style="margin-bottom: 15px; resize: vertical; min-height: 80px;"></textarea>
+            <div style="display: flex; gap: 10px;">
+                <button class="glass-btn" onclick="saveProject()" style="flex: 1;">Save</button>
+                <button class="glass-btn" onclick="closeProjectModal()" style="flex: 1; background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3);">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass" style="padding: 30px; border-radius: 16px; width: 90%; max-width: 500px;">
+            <h2 style="color: white; margin-bottom: 20px;">Create Task</h2>
+            <input type="text" id="taskTitle" class="glass-input" placeholder="Task Title" style="margin-bottom: 15px;">
+            <textarea id="taskDesc" class="glass-input" placeholder="Task Description" style="margin-bottom: 15px; resize: vertical; min-height: 80px;"></textarea>
+            <select id="taskPriority" class="glass-input" style="margin-bottom: 15px;">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
+            <div style="display: flex; gap: 10px;">
+                <button class="glass-btn" onclick="saveTask()" style="flex: 1;">Save</button>
+                <button class="glass-btn" onclick="closeTaskModal()" style="flex: 1; background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3);">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="noteModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass" style="padding: 30px; border-radius: 16px; width: 90%; max-width: 500px;">
+            <h2 style="color: white; margin-bottom: 20px;">Create Note</h2>
+            <input type="text" id="noteTitle" class="glass-input" placeholder="Note Title" style="margin-bottom: 15px;">
+            <textarea id="noteContent" class="glass-input" placeholder="Note Content" style="margin-bottom: 15px; resize: vertical; min-height: 100px;"></textarea>
+            <div style="display: flex; gap: 10px;">
+                <button class="glass-btn" onclick="saveNote()" style="flex: 1;">Save</button>
+                <button class="glass-btn" onclick="closeNoteModal()" style="flex: 1; background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3);">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // User database (stored in localStorage)
         const DB_KEY = 'my_bracket_users';
         const CURRENT_USER_KEY = 'my_bracket_current_user';
         const FILES_KEY = 'my_bracket_files';
+        const PROJECTS_KEY = 'my_bracket_projects';
+        const TASKS_KEY = 'my_bracket_tasks';
+        const NOTES_KEY = 'my_bracket_notes';
         const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
         // Initialize database with demo user
@@ -1212,6 +1313,21 @@
             // Initialize files storage
             if (!localStorage.getItem(FILES_KEY)) {
                 localStorage.setItem(FILES_KEY, JSON.stringify([]));
+            }
+
+            // Initialize projects storage
+            if (!localStorage.getItem(PROJECTS_KEY)) {
+                localStorage.setItem(PROJECTS_KEY, JSON.stringify([]));
+            }
+
+            // Initialize tasks storage
+            if (!localStorage.getItem(TASKS_KEY)) {
+                localStorage.setItem(TASKS_KEY, JSON.stringify([]));
+            }
+
+            // Initialize notes storage
+            if (!localStorage.getItem(NOTES_KEY)) {
+                localStorage.setItem(NOTES_KEY, JSON.stringify([]));
             }
         }
 
@@ -1292,8 +1408,9 @@
                 uploadProgress.style.display = 'none';
                 progressBar.style.width = '0%';
 
-                // Refresh files list
+                // Refresh files list and update statistics
                 displayFiles();
+                updateStatistics();
 
                 alert(`File "${file.name}" uploaded successfully!`);
             };
@@ -1364,6 +1481,7 @@
             localStorage.setItem(FILES_KEY, JSON.stringify(files));
 
             displayFiles();
+            updateStatistics();
             alert('File deleted successfully');
         }
 
@@ -1505,6 +1623,12 @@
             document.getElementById('dashboardPage').classList.add('active');
             document.getElementById('userGreeting').textContent = `Welcome, ${currentUser.name}!`;
             
+            // Update statistics
+            updateStatistics();
+            displayProjects();
+            displayTasks();
+            displayNotes();
+            
             // Display files when dashboard loads
             if (document.getElementById('uploads').classList.contains('active')) {
                 displayFiles();
@@ -1533,13 +1657,292 @@
             document.getElementById(tab).classList.add('active');
             event.target.classList.add('active');
 
-            // Display files when switching to uploads tab
-            if (tab === 'uploads') {
+            // Display appropriate content when switching tabs
+            if (tab === 'overview') {
+                updateStatistics();
+            } else if (tab === 'projects') {
+                displayProjects();
+            } else if (tab === 'tasks') {
+                displayTasks();
+            } else if (tab === 'notes') {
+                displayNotes();
+            } else if (tab === 'uploads') {
                 displayFiles();
             }
         }
 
-        // Action Handlers
+        // Update statistics
+        function updateStatistics() {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            if (!currentUser) return;
+
+            const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]').filter(p => p.userId === currentUser.id);
+            const tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]').filter(t => t.userId === currentUser.id);
+            const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]').filter(n => n.userId === currentUser.id);
+            const files = JSON.parse(localStorage.getItem(FILES_KEY) || '[]').filter(f => f.userId === currentUser.id);
+
+            document.getElementById('projectCount').textContent = projects.length;
+            document.getElementById('taskCount').textContent = tasks.length;
+            document.getElementById('noteCount').textContent = notes.length;
+            document.getElementById('uploadCount').textContent = files.length;
+        }
+
+        // Project Modal Functions
+        function openProjectModal() {
+            document.getElementById('projectModal').style.display = 'flex';
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectDesc').value = '';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+
+        function saveProject() {
+            const name = document.getElementById('projectName').value.trim();
+            const desc = document.getElementById('projectDesc').value.trim();
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+
+            if (!name) {
+                alert('Please enter a project name');
+                return;
+            }
+
+            const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+            const newProject = {
+                id: Date.now().toString(),
+                name: name,
+                description: desc,
+                userId: currentUser.id,
+                createdAt: new Date().toISOString()
+            };
+
+            projects.push(newProject);
+            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+
+            closeProjectModal();
+            displayProjects();
+            updateStatistics();
+        }
+
+        function displayProjects() {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            if (!currentUser) return;
+
+            const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]').filter(p => p.userId === currentUser.id);
+            const projectsList = document.getElementById('projectsList');
+            const emptyState = document.getElementById('projectsEmpty');
+
+            if (projects.length === 0) {
+                projectsList.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            projectsList.innerHTML = projects.map(project => `
+                <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h3 style="color: white; margin: 0 0 8px 0;">${project.name}</h3>
+                            <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 14px;">${project.description || 'No description'}</p>
+                            <p style="color: rgba(255,255,255,0.5); margin: 8px 0 0 0; font-size: 12px;">${new Date(project.createdAt).toLocaleDateString()}</p>
+                        </div>
+                        <button class="glass-btn" onclick="deleteProject('${project.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px;">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteProject(projectId) {
+            if (!confirm('Are you sure you want to delete this project?')) return;
+
+            let projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+            projects = projects.filter(p => p.id !== projectId);
+            localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+
+            displayProjects();
+            updateStatistics();
+        }
+
+        // Task Modal Functions
+        function openTaskModal() {
+            document.getElementById('taskModal').style.display = 'flex';
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDesc').value = '';
+            document.getElementById('taskPriority').value = 'medium';
+        }
+
+        function closeTaskModal() {
+            document.getElementById('taskModal').style.display = 'none';
+        }
+
+        function saveTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            const desc = document.getElementById('taskDesc').value.trim();
+            const priority = document.getElementById('taskPriority').value;
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+
+            if (!title) {
+                alert('Please enter a task title');
+                return;
+            }
+
+            const tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+            const newTask = {
+                id: Date.now().toString(),
+                title: title,
+                description: desc,
+                priority: priority,
+                userId: currentUser.id,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+
+            tasks.push(newTask);
+            localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+
+            closeTaskModal();
+            displayTasks();
+            updateStatistics();
+        }
+
+        function displayTasks() {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            if (!currentUser) return;
+
+            const tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]').filter(t => t.userId === currentUser.id);
+            const tasksList = document.getElementById('tasksList');
+            const emptyState = document.getElementById('tasksEmpty');
+
+            if (tasks.length === 0) {
+                tasksList.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            const priorityColors = {
+                low: 'rgba(100, 200, 100, 0.2)',
+                medium: 'rgba(200, 150, 100, 0.2)',
+                high: 'rgba(200, 100, 100, 0.2)'
+            };
+
+            tasksList.innerHTML = tasks.map(task => `
+                <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px; border-left: 4px solid ${priorityColors[task.priority]};">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTaskComplete('${task.id}')" style="margin-right: 10px; cursor: pointer;">
+                            <h3 style="color: white; margin: 0 0 8px 0; display: inline; text-decoration: ${task.completed ? 'line-through' : 'none'};">${task.title}</h3>
+                            <span style="background: ${priorityColors[task.priority]}; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 10px; color: white;">${task.priority}</span>
+                            <p style="color: rgba(255,255,255,0.7); margin: 8px 0 0 0; font-size: 14px;">${task.description || 'No description'}</p>
+                            <p style="color: rgba(255,255,255,0.5); margin: 8px 0 0 0; font-size: 12px;">${new Date(task.createdAt).toLocaleDateString()}</p>
+                        </div>
+                        <button class="glass-btn" onclick="deleteTask('${task.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px;">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTaskComplete(taskId) {
+            let tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+                displayTasks();
+            }
+        }
+
+        function deleteTask(taskId) {
+            if (!confirm('Are you sure you want to delete this task?')) return;
+
+            let tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+            tasks = tasks.filter(t => t.id !== taskId);
+            localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+
+            displayTasks();
+            updateStatistics();
+        }
+
+        // Note Modal Functions
+        function openNoteModal() {
+            document.getElementById('noteModal').style.display = 'flex';
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+        }
+
+        function closeNoteModal() {
+            document.getElementById('noteModal').style.display = 'none';
+        }
+
+        function saveNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+
+            if (!title) {
+                alert('Please enter a note title');
+                return;
+            }
+
+            const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+            const newNote = {
+                id: Date.now().toString(),
+                title: title,
+                content: content,
+                userId: currentUser.id,
+                createdAt: new Date().toISOString()
+            };
+
+            notes.push(newNote);
+            localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+
+            closeNoteModal();
+            displayNotes();
+            updateStatistics();
+        }
+
+        function displayNotes() {
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            if (!currentUser) return;
+
+            const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]').filter(n => n.userId === currentUser.id);
+            const notesList = document.getElementById('notesList');
+            const emptyState = document.getElementById('notesEmpty');
+
+            if (notes.length === 0) {
+                notesList.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            notesList.innerHTML = notes.map(note => `
+                <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h3 style="color: white; margin: 0 0 8px 0;">${note.title}</h3>
+                            <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 14px; white-space: pre-wrap; word-wrap: break-word;">${note.content || 'No content'}</p>
+                            <p style="color: rgba(255,255,255,0.5); margin: 8px 0 0 0; font-size: 12px;">${new Date(note.createdAt).toLocaleDateString()}</p>
+                        </div>
+                        <button class="glass-btn" onclick="deleteNote('${note.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px;">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteNote(noteId) {
+            if (!confirm('Are you sure you want to delete this note?')) return;
+
+            let notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+            notes = notes.filter(n => n.id !== noteId);
+            localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+
+            displayNotes();
+            updateStatistics();
+        }
+
         function addProject() {
             alert('Add Project feature coming soon!');
         }
