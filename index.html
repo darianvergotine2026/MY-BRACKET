@@ -15,8 +15,27 @@
             scroll-behavior: smooth;
         }
 
+        /* ── Animated gradient background ─────────────────────────────────── */
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 50% 0%; }
+            50%  { background-position: 100% 50%; }
+            75%  { background-position: 50% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(
+                135deg,
+                #667eea,  /* indigo */
+                #764ba2,  /* violet */
+                #f64f59,  /* coral red */
+                #c471ed,  /* orchid */
+                #12c2e9,  /* cyan */
+                #667eea   /* back to indigo */
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 16s ease infinite;
             min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
                 "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
@@ -245,11 +264,165 @@
             display: flex !important;
         }
 
+        /* Gallery & Owner Panel */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .gallery-card {
+            padding: 20px;
+            border-radius: 14px;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.5);
+        }
+
+        .gallery-card-type {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-card-type.project  { background: rgba(102,126,234,0.35); color: #c7d2fe; }
+        .gallery-card-type.task     { background: rgba(245,158,11,0.25);  color: #fde68a; }
+        .gallery-card-type.document { background: rgba(16,185,129,0.25);  color: #a7f3d0; }
+
+        .gallery-card h3 { color: white; margin: 0 0 8px; font-size: 16px; }
+        .gallery-card p  { color: rgba(255,255,255,0.7); font-size: 13px; margin: 0; line-height: 1.5; }
+        .gallery-card-meta { color: rgba(255,255,255,0.45); font-size: 11px; margin-top: 12px; }
+
+        .owner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,215,0,0.2);
+            border: 1px solid rgba(255,215,0,0.4);
+            color: #fde68a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .gallery-filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 16px 0 4px;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.7);
+            padding: 6px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        #ownerTab { display: none; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .gallery-card {
+            padding: 20px;
+            border-radius: 14px;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.5);
+        }
+
+        .gallery-card-type {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-card-type.project  { background: rgba(102,126,234,0.35); color: #c7d2fe; }
+        .gallery-card-type.task     { background: rgba(245,158,11,0.25);  color: #fde68a; }
+        .gallery-card-type.document { background: rgba(16,185,129,0.25);  color: #a7f3d0; }
+
+        .gallery-card h3 { color: white; margin: 0 0 8px; font-size: 16px; }
+        .gallery-card p  { color: rgba(255,255,255,0.7); font-size: 13px; margin: 0; line-height: 1.5; }
+        .gallery-card-meta { color: rgba(255,255,255,0.45); font-size: 11px; margin-top: 12px; }
+
+        .owner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,215,0,0.2);
+            border: 1px solid rgba(255,215,0,0.4);
+            color: #fde68a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .gallery-filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 16px 0 4px;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.7);
+            padding: 6px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        #ownerTab { display: none; }
+
         /* Dashboard Styles */
         .dashboard {
             display: none;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: transparent;
             padding: 20px;
         }
 
@@ -405,8 +578,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             transition: all 0.3s;
+            flex-wrap: wrap;
         }
 
         .file-item:hover {
@@ -438,6 +612,8 @@
             display: flex;
             gap: 8px;
             flex-shrink: 0;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .file-btn {
@@ -1142,6 +1318,8 @@
                 <button class="glass-btn tab-btn" onclick="switchTab('tasks')">Tasks</button>
                 <button class="glass-btn tab-btn" onclick="switchTab('notes')">Notes</button>
                 <button class="glass-btn tab-btn" onclick="switchTab('uploads')">Uploads</button>
+                <button class="glass-btn tab-btn" onclick="switchTab('gallery')">🌐 Gallery</button>
+                <button class="glass-btn tab-btn" id="ownerTab" onclick="switchTab('ownerPanel')" style="background: rgba(255,215,0,0.15); border-color: rgba(255,215,0,0.3); color: #fde68a;">👑 Owner Panel</button>
             </div>
 
             <!-- Overview Tab -->
@@ -1176,7 +1354,10 @@
                 <div class="glass tab-content-card">
                     <div class="tab-header">
                         <h2>Projects</h2>
-                        <button class="glass-btn" onclick="openProjectModal()">+ New Project</button>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="glass-btn" onclick="openImportModal('project')" style="background: rgba(102,126,234,0.2); border-color: rgba(102,126,234,0.4);">📂 Import</button>
+                            <button class="glass-btn" onclick="openProjectModal()">+ New Project</button>
+                        </div>
                     </div>
                     <div id="projectsList" style="margin-top: 20px;"></div>
                     <div class="empty-state" id="projectsEmpty">
@@ -1190,7 +1371,10 @@
                 <div class="glass tab-content-card">
                     <div class="tab-header">
                         <h2>Tasks</h2>
-                        <button class="glass-btn" onclick="openTaskModal()">+ New Task</button>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="glass-btn" onclick="openImportModal('task')" style="background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.4);">📂 Import</button>
+                            <button class="glass-btn" onclick="openTaskModal()">+ New Task</button>
+                        </div>
                     </div>
                     <div id="tasksList" style="margin-top: 20px;"></div>
                     <div class="empty-state" id="tasksEmpty">
@@ -1204,7 +1388,10 @@
                 <div class="glass tab-content-card">
                     <div class="tab-header">
                         <h2>Notes</h2>
-                        <button class="glass-btn" onclick="openNoteModal()">+ New Note</button>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="glass-btn" onclick="openImportModal('note')" style="background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.4);">📂 Import</button>
+                            <button class="glass-btn" onclick="openNoteModal()">+ New Note</button>
+                        </div>
                     </div>
                     <div id="notesList" style="margin-top: 20px;"></div>
                     <div class="empty-state" id="notesEmpty">
@@ -1223,8 +1410,21 @@
                     
                     <!-- Upload Area -->
                     <div class="upload-area" id="uploadArea" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" onclick="document.getElementById('fileInput').click()">
-                        <p>📁 Drag and drop files here or click to upload</p>
-                        <input type="file" id="fileInput" style="display: none;" onchange="handleFileUpload(event)" multiple>
+                        <p style="font-size:32px; margin-bottom: 10px;">📁</p>
+                        <p style="font-size: 16px; font-weight: 600; margin-bottom: 6px;">Drag & drop files here or click to browse</p>
+                        <p style="font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.8;">
+                            <strong style="color:rgba(255,255,255,0.75)">Documents:</strong> PDF, Word (.doc .docx), Excel (.xls .xlsx), PowerPoint (.ppt .pptx), TXT &nbsp;|&nbsp;
+                            <strong style="color:rgba(255,255,255,0.75)">Images:</strong> JPG, PNG, GIF, WEBP, SVG, BMP &nbsp;|&nbsp;
+                            <strong style="color:rgba(255,255,255,0.75)">Other:</strong> ZIP, RAR, MP4, MP3, JSON, CSV
+                        </p>
+                        <p style="font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 10px;">Max 50 MB per file</p>
+                        <input type="file" id="fileInput" style="display: none;" onchange="handleFileUpload(event)" multiple
+                            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.odt,.ods,.odp,
+                                    .jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.ico,.tiff,.tif,
+                                    .zip,.rar,.7z,.tar,.gz,
+                                    .mp4,.avi,.mov,.mkv,.webm,
+                                    .mp3,.wav,.ogg,.flac,.aac,
+                                    .json,.xml,.html,.htm,.css,.js,.ts,.py,.java,.c,.cpp,.cs,.php,.rb,.go,.rs,.kt,.swift">
                     </div>
                     
                     <!-- Upload Progress -->
@@ -1238,6 +1438,157 @@
                     <!-- Files List -->
                     <div id="filesList" style="margin-top: 30px;"></div>
                 </div>
+            </div>
+
+            <!-- Gallery Tab (visible to all logged-in users) -->
+            <div id="gallery" class="tab-content">
+                <div class="glass tab-content-card">
+                    <div class="tab-header">
+                        <div>
+                            <h2>🌐 Public Gallery</h2>
+                            <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 4px;">Work shared by Darian Vergotine</p>
+                        </div>
+                    </div>
+                    <div class="gallery-filter-bar">
+                        <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+                        <button class="filter-btn" onclick="filterGallery('project', this)">Projects</button>
+                        <button class="filter-btn" onclick="filterGallery('task', this)">Tasks</button>
+                        <button class="filter-btn" onclick="filterGallery('document', this)">Documents</button>
+                    </div>
+                    <div id="galleryGrid" class="gallery-grid"></div>
+                    <div class="empty-state" id="galleryEmpty">
+                        <p>No public content yet. Check back soon!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Owner Panel Tab (only visible when logged in as owner) -->
+            <div id="ownerPanel" class="tab-content">
+                <div class="glass tab-content-card">
+                    <div class="tab-header">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <h2>👑 Owner Panel</h2>
+                            <span class="owner-badge">⭐ Darian Vergotine</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="glass-btn" onclick="openOwnerImportModal()" style="background: rgba(102,126,234,0.2); border-color: rgba(102,126,234,0.4);">📂 Import File</button>
+                            <button class="glass-btn" onclick="openPublicItemModal()" style="background: rgba(255,215,0,0.15); border-color: rgba(255,215,0,0.3); color: #fde68a;">+ Share to Gallery</button>
+                        </div>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin: 8px 0 16px;">Items you share here are visible to all logged-in users in the Gallery.</p>
+                    <div id="ownerItemsList" style="margin-top: 10px;"></div>
+                    <div class="empty-state" id="ownerItemsEmpty">
+                        <p>You haven't shared anything yet. Click "+ Share to Gallery" to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Import from File Modal (all users — projects/tasks/notes) -->
+    <div id="importModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass" style="padding: 30px; border-radius: 16px; width: 90%; max-width: 560px; max-height: 90vh; overflow-y: auto;">
+            <h2 style="color: white; margin-bottom: 6px;">📂 Attach File</h2>
+            <p id="importModalDesc" style="color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 20px;"></p>
+            <div style="border: 2px dashed rgba(255,255,255,0.3); border-radius: 12px; padding: 28px; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 18px;"
+                 id="importDropZone"
+                 ondragover="event.preventDefault(); this.style.borderColor='rgba(255,255,255,0.7)'"
+                 ondragleave="this.style.borderColor='rgba(255,255,255,0.3)'"
+                 ondrop="handleImportDrop(event)"
+                 onclick="document.getElementById('importFileInput').click()">
+                <p style="font-size:28px; margin-bottom:8px;">📁</p>
+                <p style="color: rgba(255,255,255,0.8); font-size: 15px; margin-bottom: 6px;">Drop a file here or click to browse</p>
+                <p style="color: rgba(255,255,255,0.45); font-size: 11px; line-height: 1.7;">
+                    PDF · Word · Excel · PowerPoint · TXT · CSV<br>
+                    Images (JPG PNG GIF WEBP SVG) · ZIP · MP4 · MP3 · and more
+                </p>
+                <p style="color: rgba(255,255,255,0.35); font-size: 11px; margin-top: 8px;">Max 50 MB</p>
+                <input type="file" id="importFileInput" style="display:none;" onchange="handleImportFile(event)"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.odt,.ods,.odp,
+                            .jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.tiff,.tif,
+                            .zip,.rar,.7z,.mp4,.avi,.mov,.mkv,.webm,
+                            .mp3,.wav,.ogg,.flac,.aac,
+                            .json,.xml,.html,.css,.js,.ts,.py,.java,.c,.cpp">
+            </div>
+            <!-- File name / title override -->
+            <div id="importTitleRow" style="display:none; margin-bottom: 14px;">
+                <p style="color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.5px; margin-bottom: 6px;">TITLE (edit if needed)</p>
+                <input type="text" id="importTitleField" class="glass-input" placeholder="Title for this item">
+            </div>
+            <!-- Preview area -->
+            <div id="importPreview" style="display:none; margin-bottom: 18px;">
+                <p style="color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.5px; margin-bottom: 8px;">ATTACHMENT PREVIEW</p>
+                <div id="importPreviewContent" style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 14px; font-size: 13px; color: rgba(255,255,255,0.8);"></div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="glass-btn" id="importConfirmBtn" onclick="confirmImport()" style="flex: 1; display: none;">✅ Attach & Save</button>
+                <button class="glass-btn" onclick="closeImportModal()" style="flex: 1; background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3);">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Import to Gallery Modal -->
+    <div id="ownerImportModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass" style="padding: 30px; border-radius: 16px; width: 90%; max-width: 580px; max-height: 90vh; overflow-y: auto;">
+            <h2 style="color: white; margin-bottom: 6px;">📂 Import File to Gallery</h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 20px;">Upload any document, image or file — fill in the details below then share it to the Public Gallery.</p>
+            <div style="border: 2px dashed rgba(255,215,0,0.35); border-radius: 12px; padding: 28px; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 18px;"
+                 id="ownerImportDropZone"
+                 ondragover="event.preventDefault(); this.style.borderColor='rgba(255,215,0,0.8)'"
+                 ondragleave="this.style.borderColor='rgba(255,215,0,0.35)'"
+                 ondrop="handleOwnerImportDrop(event)"
+                 onclick="document.getElementById('ownerImportFileInput').click()">
+                <p style="font-size:28px; margin-bottom:8px;">📁</p>
+                <p style="color: rgba(255,255,255,0.8); font-size: 15px; margin-bottom: 6px;">Drop a file here or click to browse</p>
+                <p style="color: rgba(255,215,0,0.55); font-size: 11px; line-height: 1.7;">
+                    PDF · Word · Excel · PowerPoint · TXT · CSV<br>
+                    Images (JPG PNG GIF WEBP SVG) · ZIP · MP4 · MP3 · and more
+                </p>
+                <p style="color: rgba(255,215,0,0.35); font-size: 11px; margin-top: 8px;">Max 50 MB</p>
+                <input type="file" id="ownerImportFileInput" style="display:none;" onchange="handleOwnerImportFile(event)"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.rtf,.odt,.ods,.odp,
+                            .jpg,.jpeg,.png,.gif,.webp,.svg,.bmp,.tiff,.tif,
+                            .zip,.rar,.7z,.mp4,.avi,.mov,.mkv,.webm,
+                            .mp3,.wav,.ogg,.flac,.aac,
+                            .json,.xml,.html,.css,.js,.ts,.py,.java,.c,.cpp">
+            </div>
+            <!-- Editable fields populated from file -->
+            <div id="ownerImportFields" style="display:none;">
+                <select id="ownerImportType" class="glass-input" style="margin-bottom: 12px;">
+                    <option value="project">Project</option>
+                    <option value="task">Task</option>
+                    <option value="document">Document</option>
+                </select>
+                <input type="text" id="ownerImportTitle" class="glass-input" placeholder="Title" style="margin-bottom: 12px;">
+                <textarea id="ownerImportDesc" class="glass-input" placeholder="Description / Content" style="margin-bottom: 12px; resize: vertical; min-height: 80px;"></textarea>
+                <input type="text" id="ownerImportLink" class="glass-input" placeholder="Optional link" style="margin-bottom: 18px;">
+                <!-- Attachment preview -->
+                <div id="ownerImportAttachPreview" style="display:none; margin-bottom: 16px; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 10px; font-size: 13px; color: rgba(255,255,255,0.8);"></div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="glass-btn" id="ownerImportConfirmBtn" onclick="confirmOwnerImport()" style="flex: 1; display: none; background: rgba(255,215,0,0.15); border-color: rgba(255,215,0,0.3); color: #fde68a;">⭐ Share to Gallery</button>
+                <button class="glass-btn" onclick="closeOwnerImportModal()" style="flex: 1; background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3);">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share to Gallery Modal (Owner only) -->
+    <div id="publicItemModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 100;">
+        <div class="glass" style="padding: 30px; border-radius: 16px; width: 90%; max-width: 520px;">
+            <h2 style="color: white; margin-bottom: 6px;">Share to Gallery</h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 20px;">This will be visible to all logged-in users.</p>
+            <select id="publicItemType" class="glass-input" style="margin-bottom: 15px;">
+                <option value="project">Project</option>
+                <option value="task">Task</option>
+                <option value="document">Document</option>
+            </select>
+            <input type="text" id="publicItemTitle" class="glass-input" placeholder="Title" style="margin-bottom: 15px;">
+            <textarea id="publicItemDesc" class="glass-input" placeholder="Description / Content" style="margin-bottom: 15px; resize: vertical; min-height: 100px;"></textarea>
+            <input type="text" id="publicItemLink" class="glass-input" placeholder="Optional link (e.g. GitHub URL)" style="margin-bottom: 20px;">
+            <div style="display: flex; gap: 10px;">
+                <button class="glass-btn" onclick="savePublicItem()" style="flex: 1; background: rgba(255,215,0,0.15); border-color: rgba(255,215,0,0.3); color: #fde68a;">Share</button>
+                <button class="glass-btn" onclick="closePublicItemModal()" style="flex: 1; background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3);">Cancel</button>
             </div>
         </div>
     </div>
@@ -1294,9 +1645,18 @@
         const PROJECTS_KEY = 'my_bracket_projects';
         const TASKS_KEY = 'my_bracket_tasks';
         const NOTES_KEY = 'my_bracket_notes';
-        const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+        const PUBLIC_ITEMS_KEY = 'my_bracket_public_items';
+        const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
-        // Initialize database with demo user
+        // Owner credentials — only this account sees the Owner Panel tab
+        const OWNER_EMAIL = 'darian@mybracket.com';
+        const OWNER_PASSWORD = 'mybracket2026';
+
+        function isOwner() {
+            const u = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            return u && u.email === OWNER_EMAIL;
+        }
+
         function initDatabase() {
             if (!localStorage.getItem(DB_KEY)) {
                 const demoUsers = [
@@ -1310,25 +1670,18 @@
                 localStorage.setItem(DB_KEY, JSON.stringify(demoUsers));
             }
 
-            // Initialize files storage
-            if (!localStorage.getItem(FILES_KEY)) {
-                localStorage.setItem(FILES_KEY, JSON.stringify([]));
+            // Ensure owner account always exists
+            const users = JSON.parse(localStorage.getItem(DB_KEY));
+            if (!users.find(u => u.email === OWNER_EMAIL)) {
+                users.push({ id: 'owner', email: OWNER_EMAIL, password: OWNER_PASSWORD, name: 'Darian Vergotine' });
+                localStorage.setItem(DB_KEY, JSON.stringify(users));
             }
 
-            // Initialize projects storage
-            if (!localStorage.getItem(PROJECTS_KEY)) {
-                localStorage.setItem(PROJECTS_KEY, JSON.stringify([]));
-            }
-
-            // Initialize tasks storage
-            if (!localStorage.getItem(TASKS_KEY)) {
-                localStorage.setItem(TASKS_KEY, JSON.stringify([]));
-            }
-
-            // Initialize notes storage
-            if (!localStorage.getItem(NOTES_KEY)) {
-                localStorage.setItem(NOTES_KEY, JSON.stringify([]));
-            }
+            if (!localStorage.getItem(FILES_KEY))        localStorage.setItem(FILES_KEY, JSON.stringify([]));
+            if (!localStorage.getItem(PROJECTS_KEY))     localStorage.setItem(PROJECTS_KEY, JSON.stringify([]));
+            if (!localStorage.getItem(TASKS_KEY))        localStorage.setItem(TASKS_KEY, JSON.stringify([]));
+            if (!localStorage.getItem(NOTES_KEY))        localStorage.setItem(NOTES_KEY, JSON.stringify([]));
+            if (!localStorage.getItem(PUBLIC_ITEMS_KEY)) localStorage.setItem(PUBLIC_ITEMS_KEY, JSON.stringify([]));
         }
 
         // Get file size in readable format
@@ -1340,32 +1693,84 @@
             return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
         }
 
-        // Get file icon based on type
+        // Get file icon based on extension
         function getFileIcon(fileName) {
             const ext = fileName.split('.').pop().toLowerCase();
             const icons = {
-                pdf: '📄',
-                doc: '📝',
-                docx: '📝',
-                txt: '📋',
-                jpg: '🖼️',
-                jpeg: '🖼️',
-                png: '🖼️',
-                gif: '🖼️',
-                zip: '🗜️',
-                rar: '🗜️',
-                mp4: '🎬',
-                mp3: '🎵',
-                xls: '📊',
-                xlsx: '📊',
-                ppt: '📽️',
-                pptx: '📽️',
-                js: '🔧',
-                html: '🌐',
-                css: '🎨',
-                json: '⚙️'
+                // Documents
+                pdf: '📕', doc: '📘', docx: '📘', rtf: '📄', odt: '📄', txt: '📋',
+                // Spreadsheets
+                xls: '📗', xlsx: '📗', csv: '📊', ods: '📊',
+                // Presentations
+                ppt: '📙', pptx: '📙', odp: '📙',
+                // Images
+                jpg: '🖼️', jpeg: '🖼️', png: '🖼️', gif: '🎞️', webp: '🖼️',
+                svg: '🎨', bmp: '🖼️', ico: '🖼️', tiff: '🖼️', tif: '🖼️',
+                // Archives
+                zip: '🗜️', rar: '🗜️', '7z': '🗜️', tar: '🗜️', gz: '🗜️',
+                // Video
+                mp4: '🎬', avi: '🎬', mov: '🎬', mkv: '🎬', webm: '🎬',
+                // Audio
+                mp3: '🎵', wav: '🎵', ogg: '🎵', flac: '🎵', aac: '🎵',
+                // Code
+                js: '🔧', ts: '🔧', py: '🐍', java: '☕', c: '⚙️', cpp: '⚙️',
+                cs: '⚙️', php: '🐘', rb: '💎', go: '🐹', rs: '⚙️', kt: '⚙️', swift: '🍎',
+                html: '🌐', htm: '🌐', css: '🎨', json: '⚙️', xml: '⚙️',
             };
             return icons[ext] || '📎';
+        }
+
+        // Category label + colour for badge
+        function getFileBadge(fileName) {
+            const ext = fileName.split('.').pop().toLowerCase();
+            const map = {
+                pdf:  ['PDF',          'rgba(220,53,53,0.25)',   '#fca5a5'],
+                doc:  ['Word',         'rgba(37,99,235,0.25)',   '#93c5fd'],
+                docx: ['Word',         'rgba(37,99,235,0.25)',   '#93c5fd'],
+                rtf:  ['Document',     'rgba(37,99,235,0.2)',    '#93c5fd'],
+                odt:  ['Document',     'rgba(37,99,235,0.2)',    '#93c5fd'],
+                txt:  ['Text',         'rgba(100,100,100,0.25)','rgba(255,255,255,0.7)'],
+                xls:  ['Excel',        'rgba(22,163,74,0.25)',   '#86efac'],
+                xlsx: ['Excel',        'rgba(22,163,74,0.25)',   '#86efac'],
+                csv:  ['CSV',          'rgba(22,163,74,0.2)',    '#86efac'],
+                ods:  ['Spreadsheet',  'rgba(22,163,74,0.2)',    '#86efac'],
+                ppt:  ['PowerPoint',   'rgba(234,88,12,0.25)',   '#fdba74'],
+                pptx: ['PowerPoint',   'rgba(234,88,12,0.25)',   '#fdba74'],
+                odp:  ['Presentation', 'rgba(234,88,12,0.2)',    '#fdba74'],
+                jpg:  ['Image', 'rgba(168,85,247,0.25)', '#d8b4fe'],
+                jpeg: ['Image', 'rgba(168,85,247,0.25)', '#d8b4fe'],
+                png:  ['Image', 'rgba(168,85,247,0.25)', '#d8b4fe'],
+                gif:  ['GIF',   'rgba(168,85,247,0.25)', '#d8b4fe'],
+                webp: ['Image', 'rgba(168,85,247,0.25)', '#d8b4fe'],
+                svg:  ['SVG',   'rgba(168,85,247,0.2)',  '#d8b4fe'],
+                bmp:  ['Image', 'rgba(168,85,247,0.2)',  '#d8b4fe'],
+                tiff: ['Image', 'rgba(168,85,247,0.2)',  '#d8b4fe'],
+                tif:  ['Image', 'rgba(168,85,247,0.2)',  '#d8b4fe'],
+                mp4:  ['Video', 'rgba(20,184,166,0.25)', '#99f6e4'],
+                avi:  ['Video', 'rgba(20,184,166,0.25)', '#99f6e4'],
+                mov:  ['Video', 'rgba(20,184,166,0.25)', '#99f6e4'],
+                mkv:  ['Video', 'rgba(20,184,166,0.25)', '#99f6e4'],
+                webm: ['Video', 'rgba(20,184,166,0.25)', '#99f6e4'],
+                mp3:  ['Audio', 'rgba(245,158,11,0.25)', '#fde68a'],
+                wav:  ['Audio', 'rgba(245,158,11,0.25)', '#fde68a'],
+                ogg:  ['Audio', 'rgba(245,158,11,0.25)', '#fde68a'],
+                flac: ['Audio', 'rgba(245,158,11,0.25)', '#fde68a'],
+                aac:  ['Audio', 'rgba(245,158,11,0.25)', '#fde68a'],
+                zip:  ['Archive', 'rgba(100,100,100,0.3)', 'rgba(255,255,255,0.7)'],
+                rar:  ['Archive', 'rgba(100,100,100,0.3)', 'rgba(255,255,255,0.7)'],
+                '7z': ['Archive', 'rgba(100,100,100,0.3)', 'rgba(255,255,255,0.7)'],
+            };
+            const entry = map[ext];
+            if (entry) return { label: entry[0], bg: entry[1], color: entry[2] };
+            return { label: ext.toUpperCase() || 'File', bg: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' };
+        }
+
+        function isImageFile(fileName) {
+            return /\.(jpg|jpeg|png|gif|webp|bmp|svg|tiff|tif|ico)$/i.test(fileName);
+        }
+
+        function isPreviewable(fileName) {
+            return /\.(jpg|jpeg|png|gif|webp|bmp|svg|pdf)$/i.test(fileName);
         }
 
         // Upload file
@@ -1436,22 +1841,45 @@
             filesList.innerHTML = userFiles.map(file => {
                 const uploadDate = new Date(file.uploadedAt).toLocaleDateString();
                 const uploadTime = new Date(file.uploadedAt).toLocaleTimeString();
+                const badge = getFileBadge(file.name);
+                const badgeHtml = `<span style="display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:20px; background:${badge.bg}; color:${badge.color}; text-transform:uppercase; letter-spacing:0.5px; margin-left:8px;">${badge.label}</span>`;
+                const thumbHtml = isImageFile(file.name)
+                    ? `<img src="${file.data}" alt="${escapeHtml(file.name)}" style="width:56px; height:56px; object-fit:cover; border-radius:8px; border:1px solid rgba(255,255,255,0.2); flex-shrink:0; margin-right:4px;">`
+                    : `<div style="width:56px; height:56px; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; margin-right:4px;">${getFileIcon(file.name)}</div>`;
+                const previewBtn = isPreviewable(file.name)
+                    ? `<button class="file-btn" onclick="previewFile('${file.id}')">👁 Preview</button>`
+                    : '';
                 return `
                     <div class="file-item">
+                        ${thumbHtml}
                         <div class="file-info">
-                            <div class="file-name">${getFileIcon(file.name)} ${file.name}</div>
+                            <div class="file-name">${escapeHtml(file.name)}${badgeHtml}</div>
                             <div class="file-meta">
                                 <span>${formatFileSize(file.size)}</span>
                                 <span>${uploadDate} at ${uploadTime}</span>
                             </div>
                         </div>
                         <div class="file-actions">
+                            ${previewBtn}
                             <button class="file-btn" onclick="downloadFile('${file.id}')">⬇️ Download</button>
                             <button class="file-btn delete" onclick="deleteFile('${file.id}')">🗑️ Delete</button>
                         </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        // Preview file in new tab (images + PDFs)
+        function previewFile(fileId) {
+            const files = JSON.parse(localStorage.getItem(FILES_KEY) || '[]');
+            const file = files.find(f => f.id === fileId);
+            if (!file) return;
+            const win = window.open('', '_blank');
+            if (isImageFile(file.name)) {
+                win.document.write(`<html><head><title>${escapeHtml(file.name)}</title><style>body{margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="${file.data}" alt="${escapeHtml(file.name)}"></body></html>`);
+            } else {
+                win.location.href = file.data; // PDFs open natively in the browser
+            }
         }
 
         // Download file
@@ -1622,14 +2050,17 @@
             document.getElementById('authPage').style.display = 'none';
             document.getElementById('dashboardPage').classList.add('active');
             document.getElementById('userGreeting').textContent = `Welcome, ${currentUser.name}!`;
-            
-            // Update statistics
+
+            // Show owner tab only for the owner
+            document.getElementById('ownerTab').style.display = isOwner() ? 'inline-block' : 'none';
+
+            // Update statistics and display all data
             updateStatistics();
             displayProjects();
             displayTasks();
             displayNotes();
-            
-            // Display files when dashboard loads
+            displayGallery();
+
             if (document.getElementById('uploads').classList.contains('active')) {
                 displayFiles();
             }
@@ -1657,18 +2088,13 @@
             document.getElementById(tab).classList.add('active');
             event.target.classList.add('active');
 
-            // Display appropriate content when switching tabs
-            if (tab === 'overview') {
-                updateStatistics();
-            } else if (tab === 'projects') {
-                displayProjects();
-            } else if (tab === 'tasks') {
-                displayTasks();
-            } else if (tab === 'notes') {
-                displayNotes();
-            } else if (tab === 'uploads') {
-                displayFiles();
-            }
+            if (tab === 'overview')    updateStatistics();
+            else if (tab === 'projects')   displayProjects();
+            else if (tab === 'tasks')      displayTasks();
+            else if (tab === 'notes')      displayNotes();
+            else if (tab === 'uploads')    displayFiles();
+            else if (tab === 'gallery')    displayGallery();
+            else if (tab === 'ownerPanel') displayOwnerItems();
         }
 
         // Update statistics
@@ -1742,10 +2168,11 @@
             emptyState.style.display = 'none';
             projectsList.innerHTML = projects.map(project => `
                 <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px;">
-                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; gap: 12px;">
                         <div style="flex: 1;">
-                            <h3 style="color: white; margin: 0 0 8px 0;">${project.name}</h3>
-                            <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 14px;">${project.description || 'No description'}</p>
+                            <h3 style="color: white; margin: 0 0 6px 0;">${escapeHtml(project.name)}</h3>
+                            <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 14px;">${escapeHtml(project.description || 'No description')}</p>
+                            ${project.attachment ? attachmentChip(project.attachment) : ''}
                             <p style="color: rgba(255,255,255,0.5); margin: 8px 0 0 0; font-size: 12px;">${new Date(project.createdAt).toLocaleDateString()}</p>
                         </div>
                         <button class="glass-btn" onclick="deleteProject('${project.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px;">Delete</button>
@@ -1822,20 +2249,16 @@
             }
 
             emptyState.style.display = 'none';
-            const priorityColors = {
-                low: 'rgba(100, 200, 100, 0.2)',
-                medium: 'rgba(200, 150, 100, 0.2)',
-                high: 'rgba(200, 100, 100, 0.2)'
-            };
-
+            const priorityColors = { low: 'rgba(100,200,100,0.25)', medium: 'rgba(245,158,11,0.25)', high: 'rgba(200,80,80,0.3)' };
             tasksList.innerHTML = tasks.map(task => `
                 <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px; border-left: 4px solid ${priorityColors[task.priority]};">
-                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; gap: 12px;">
                         <div style="flex: 1;">
                             <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTaskComplete('${task.id}')" style="margin-right: 10px; cursor: pointer;">
-                            <h3 style="color: white; margin: 0 0 8px 0; display: inline; text-decoration: ${task.completed ? 'line-through' : 'none'};">${task.title}</h3>
+                            <h3 style="color: white; margin: 0 0 8px 0; display: inline; text-decoration: ${task.completed ? 'line-through' : 'none'};">${escapeHtml(task.title)}</h3>
                             <span style="background: ${priorityColors[task.priority]}; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-left: 10px; color: white;">${task.priority}</span>
-                            <p style="color: rgba(255,255,255,0.7); margin: 8px 0 0 0; font-size: 14px;">${task.description || 'No description'}</p>
+                            <p style="color: rgba(255,255,255,0.7); margin: 8px 0 0 0; font-size: 14px;">${escapeHtml(task.description || 'No description')}</p>
+                            ${task.attachment ? attachmentChip(task.attachment) : ''}
                             <p style="color: rgba(255,255,255,0.5); margin: 8px 0 0 0; font-size: 12px;">${new Date(task.createdAt).toLocaleDateString()}</p>
                         </div>
                         <button class="glass-btn" onclick="deleteTask('${task.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px;">Delete</button>
@@ -1920,10 +2343,11 @@
             emptyState.style.display = 'none';
             notesList.innerHTML = notes.map(note => `
                 <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px;">
-                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; gap: 12px;">
                         <div style="flex: 1;">
-                            <h3 style="color: white; margin: 0 0 8px 0;">${note.title}</h3>
-                            <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 14px; white-space: pre-wrap; word-wrap: break-word;">${note.content || 'No content'}</p>
+                            <h3 style="color: white; margin: 0 0 8px 0;">${escapeHtml(note.title)}</h3>
+                            <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 14px; white-space: pre-wrap; word-wrap: break-word;">${escapeHtml(note.content || 'No content')}</p>
+                            ${note.attachment ? attachmentChip(note.attachment) : ''}
                             <p style="color: rgba(255,255,255,0.5); margin: 8px 0 0 0; font-size: 12px;">${new Date(note.createdAt).toLocaleDateString()}</p>
                         </div>
                         <button class="glass-btn" onclick="deleteNote('${note.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px;">Delete</button>
@@ -1942,6 +2366,366 @@
             displayNotes();
             updateStatistics();
         }
+
+        // ── PUBLIC GALLERY ──────────────────────────────────────────────────────
+
+        let currentGalleryFilter = 'all';
+
+        function filterGallery(type, btn) {
+            currentGalleryFilter = type;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            displayGallery();
+        }
+
+        function displayGallery() {
+            const items = JSON.parse(localStorage.getItem(PUBLIC_ITEMS_KEY) || '[]');
+            const filtered = currentGalleryFilter === 'all' ? items : items.filter(i => i.type === currentGalleryFilter);
+            const grid = document.getElementById('galleryGrid');
+            const empty = document.getElementById('galleryEmpty');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            grid.innerHTML = filtered.map(item => `
+                <div class="glass gallery-card">
+                    <span class="gallery-card-type ${item.type}">${item.type}</span>
+                    <h3>${escapeHtml(item.title)}</h3>
+                    <p>${escapeHtml(item.description || '')}</p>
+                    ${item.link ? `<p style="margin-top:10px;"><a href="${escapeHtml(item.link)}" target="_blank" style="color:#c7d2fe; font-size:13px;">🔗 ${escapeHtml(item.link)}</a></p>` : ''}
+                    ${item.attachment ? attachmentChip(item.attachment) : ''}
+                    <p class="gallery-card-meta">Shared on ${new Date(item.createdAt).toLocaleDateString()}</p>
+                </div>
+            `).join('');
+        }
+
+        // ── OWNER PANEL ─────────────────────────────────────────────────────────
+
+        function openPublicItemModal() {
+            document.getElementById('publicItemModal').style.display = 'flex';
+            document.getElementById('publicItemType').value = 'project';
+            document.getElementById('publicItemTitle').value = '';
+            document.getElementById('publicItemDesc').value = '';
+            document.getElementById('publicItemLink').value = '';
+        }
+
+        function closePublicItemModal() {
+            document.getElementById('publicItemModal').style.display = 'none';
+        }
+
+        function savePublicItem() {
+            if (!isOwner()) { alert('Access denied.'); return; }
+
+            const type  = document.getElementById('publicItemType').value;
+            const title = document.getElementById('publicItemTitle').value.trim();
+            const desc  = document.getElementById('publicItemDesc').value.trim();
+            const link  = document.getElementById('publicItemLink').value.trim();
+
+            if (!title) { alert('Please enter a title.'); return; }
+
+            const items = JSON.parse(localStorage.getItem(PUBLIC_ITEMS_KEY) || '[]');
+            items.push({ id: Date.now().toString(), type, title, description: desc, link, createdAt: new Date().toISOString() });
+            localStorage.setItem(PUBLIC_ITEMS_KEY, JSON.stringify(items));
+
+            closePublicItemModal();
+            displayOwnerItems();
+            displayGallery();
+        }
+
+        function displayOwnerItems() {
+            const items = JSON.parse(localStorage.getItem(PUBLIC_ITEMS_KEY) || '[]');
+            const list  = document.getElementById('ownerItemsList');
+            const empty = document.getElementById('ownerItemsEmpty');
+
+            if (items.length === 0) {
+                list.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            list.innerHTML = items.map(item => `
+                <div class="glass" style="padding: 16px; margin-bottom: 12px; border-radius: 12px; display: flex; justify-content: space-between; align-items: start; gap: 12px;">
+                    <div style="flex: 1;">
+                        <span class="gallery-card-type ${item.type}" style="font-size: 10px;">${item.type}</span>
+                        <h3 style="color: white; margin: 8px 0 4px;">${escapeHtml(item.title)}</h3>
+                        <p style="color: rgba(255,255,255,0.65); font-size: 13px;">${escapeHtml(item.description || '')}</p>
+                        ${item.link ? `<p style="font-size:12px; margin-top:6px;"><a href="${escapeHtml(item.link)}" target="_blank" style="color:#c7d2fe;">🔗 ${escapeHtml(item.link)}</a></p>` : ''}
+                        ${item.attachment ? attachmentChip(item.attachment) : ''}
+                        <p style="color: rgba(255,255,255,0.4); font-size: 11px; margin-top: 8px;">${new Date(item.createdAt).toLocaleDateString()}</p>
+                    </div>
+                    <button class="glass-btn" onclick="deletePublicItem('${item.id}')" style="background: rgba(255,0,0,0.15); border-color: rgba(255,0,0,0.3); padding: 8px 12px; font-size: 12px; white-space: nowrap;">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function deletePublicItem(id) {
+            if (!confirm('Remove this item from the gallery?')) return;
+            let items = JSON.parse(localStorage.getItem(PUBLIC_ITEMS_KEY) || '[]');
+            items = items.filter(i => i.id !== id);
+            localStorage.setItem(PUBLIC_ITEMS_KEY, JSON.stringify(items));
+            displayOwnerItems();
+            displayGallery();
+        }
+
+        // Render a downloadable/previewable attachment chip
+        function attachmentChip(att) {
+            const badge = getFileBadge(att.fileName);
+            const isImg = isImageFile(att.fileName);
+            const isPrev = isPreviewable(att.fileName);
+            const imgThumb = isImg
+                ? `<img src="${att.dataUrl}" alt="${escapeHtml(att.fileName)}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;margin-right:10px;flex-shrink:0;">`
+                : `<span style="font-size:22px;margin-right:10px;flex-shrink:0;">${getFileIcon(att.fileName)}</span>`;
+            const previewBtn = isPrev
+                ? `<button onclick="previewAttachment('${encodeURIComponent(att.fileName)}', this)" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;color:rgba(255,255,255,0.8);padding:4px 10px;cursor:pointer;font-size:11px;white-space:nowrap;">👁 Preview</button>`
+                : '';
+            return `<div style="display:flex;align-items:center;gap:6px;margin-top:10px;padding:10px 12px;background:rgba(0,0,0,0.2);border-radius:10px;border:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;">
+                ${imgThumb}
+                <div style="flex:1;min-width:0;">
+                    <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.85);word-break:break-all;">${escapeHtml(att.fileName)}</p>
+                    <p style="margin:2px 0 0;font-size:11px;color:rgba(255,255,255,0.45);">${formatFileSize(att.fileSize)}</p>
+                </div>
+                <span style="padding:2px 8px;border-radius:20px;background:${badge.bg};color:${badge.color};font-size:10px;font-weight:700;flex-shrink:0;">${badge.label}</span>
+                ${previewBtn}
+                <a href="${att.dataUrl}" download="${escapeHtml(att.fileName)}" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;color:rgba(255,255,255,0.8);padding:4px 10px;font-size:11px;text-decoration:none;white-space:nowrap;">⬇ Download</a>
+            </div>`;
+        }
+
+        function previewAttachment(encodedName, btn) {
+            // find the attachment dataUrl by traversing to its parent card
+            const card = btn.closest('[style*="padding"]');
+            const img = card ? card.querySelector('img[style*="object-fit"]') : null;
+            if (img) {
+                const win = window.open('', '_blank');
+                win.document.write(`<html><head><title>${decodeURIComponent(encodedName)}</title><style>body{margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="${img.src}"></body></html>`);
+                return;
+            }
+            // For PDFs / non-image previewable: find the anchor download href
+            const anchor = btn.parentElement.querySelector('a[download]');
+            if (anchor) window.open(anchor.href, '_blank');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        // ── IMPORT FROM FILE (all users) ─────────────────────────────────────────
+
+        let _importTarget = 'note'; // 'project' | 'task' | 'note'
+        let _importFileData = null; // { name, size, dataUrl, isText, textContent }
+
+        const IMPORT_LABELS = {
+            project: 'Attach any file to this Project — PDF, Word, Excel, PowerPoint, image, or any document.',
+            task:    'Attach any file to this Task — PDF, Word, Excel, PowerPoint, image, or any document.',
+            note:    'Attach any file to this Note — PDF, Word, Excel, PowerPoint, image, or any document.'
+        };
+
+        function openImportModal(target) {
+            _importTarget = target;
+            _importFileData = null;
+            document.getElementById('importModalDesc').textContent = IMPORT_LABELS[target];
+            document.getElementById('importPreview').style.display = 'none';
+            document.getElementById('importTitleRow').style.display = 'none';
+            document.getElementById('importConfirmBtn').style.display = 'none';
+            document.getElementById('importFileInput').value = '';
+            document.getElementById('importDropZone').style.borderColor = 'rgba(255,255,255,0.3)';
+            document.getElementById('importModal').style.display = 'flex';
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+        }
+
+        function handleImportDrop(event) {
+            event.preventDefault();
+            document.getElementById('importDropZone').style.borderColor = 'rgba(255,255,255,0.3)';
+            const file = event.dataTransfer.files[0];
+            if (file) readImportFile(file);
+        }
+
+        function handleImportFile(event) {
+            const file = event.target.files[0];
+            if (file) readImportFile(file);
+        }
+
+        function readImportFile(file) {
+            if (file.size > MAX_FILE_SIZE) { alert(`File too large! Max ${formatFileSize(MAX_FILE_SIZE)}.`); return; }
+            const ext = file.name.split('.').pop().toLowerCase();
+            const isText = ['txt','json','csv','xml','html','htm','css','js','ts','py','java','c','cpp','cs','php','rb','go','rs','md'].includes(ext);
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+
+            document.getElementById('importTitleField').value = baseName;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const badge = getFileBadge(file.name);
+
+                _importFileData = { name: file.name, size: file.size, dataUrl, ext };
+
+                // Build preview
+                let previewHtml = '';
+                if (isImageFile(file.name)) {
+                    previewHtml = `<img src="${dataUrl}" alt="${escapeHtml(file.name)}" style="max-width:100%; max-height:160px; border-radius:8px; display:block; margin:0 auto;">`;
+                } else if (isText) {
+                    const text = atob(dataUrl.split(',')[1] || '').slice(0, 400) ||
+                                 new TextDecoder().decode(Uint8Array.from(atob(dataUrl.split(',')[1]||''), c=>c.charCodeAt(0))).slice(0,400);
+                    // safer: just decode via FileReader text
+                    previewHtml = `<pre style="white-space:pre-wrap;word-break:break-word;max-height:140px;overflow-y:auto;font-size:12px;color:rgba(255,255,255,0.8);">Loading text…</pre>`;
+                    // Re-read as text for preview only
+                    const tr = new FileReader();
+                    tr.onload = function(te) {
+                        document.querySelector('#importPreviewContent pre').textContent = te.target.result.slice(0,500) + (te.target.result.length > 500 ? '\n…' : '');
+                    };
+                    tr.readAsText(file);
+                } else {
+                    previewHtml = `<div style="text-align:center; padding: 16px;">
+                        <div style="font-size:40px;">${getFileIcon(file.name)}</div>
+                        <p style="color:rgba(255,255,255,0.8); margin-top:8px;">${escapeHtml(file.name)}</p>
+                        <span style="display:inline-block;padding:3px 10px;border-radius:20px;background:${badge.bg};color:${badge.color};font-size:11px;font-weight:700;">${badge.label}</span>
+                        <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;">${formatFileSize(file.size)}</p>
+                    </div>`;
+                }
+
+                document.getElementById('importPreviewContent').innerHTML = previewHtml;
+                document.getElementById('importPreview').style.display = 'block';
+                document.getElementById('importTitleRow').style.display = 'block';
+                document.getElementById('importConfirmBtn').style.display = 'block';
+                document.getElementById('importConfirmBtn').textContent = `✅ Attach & Save`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function confirmImport() {
+            if (!_importFileData) return;
+            const currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+            const title = document.getElementById('importTitleField').value.trim() || _importFileData.name;
+            const attachment = { fileName: _importFileData.name, fileSize: _importFileData.size, dataUrl: _importFileData.dataUrl, uploadedAt: new Date().toISOString() };
+
+            if (_importTarget === 'project') {
+                const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+                projects.push({ id: Date.now().toString(), name: title, description: '', attachment, userId: currentUser.id, createdAt: new Date().toISOString() });
+                localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+                closeImportModal(); displayProjects(); updateStatistics();
+
+            } else if (_importTarget === 'task') {
+                const tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+                tasks.push({ id: Date.now().toString(), title, description: '', priority: 'medium', attachment, userId: currentUser.id, completed: false, createdAt: new Date().toISOString() });
+                localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+                closeImportModal(); displayTasks(); updateStatistics();
+
+            } else {
+                const notes = JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+                notes.push({ id: Date.now().toString(), title, content: '', attachment, userId: currentUser.id, createdAt: new Date().toISOString() });
+                localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+                closeImportModal(); displayNotes(); updateStatistics();
+            }
+
+            alert(`✅ "${title}" saved with attachment!`);
+        }
+
+        // ── OWNER IMPORT TO GALLERY ──────────────────────────────────────────────
+
+        let _ownerImportFileData = null;
+
+        function openOwnerImportModal() {
+            if (!isOwner()) { alert('Access denied.'); return; }
+            _ownerImportFileData = null;
+            document.getElementById('ownerImportFields').style.display = 'none';
+            document.getElementById('ownerImportAttachPreview').style.display = 'none';
+            document.getElementById('ownerImportConfirmBtn').style.display = 'none';
+            document.getElementById('ownerImportFileInput').value = '';
+            document.getElementById('ownerImportDropZone').style.borderColor = 'rgba(255,215,0,0.35)';
+            document.getElementById('ownerImportModal').style.display = 'flex';
+        }
+
+        function closeOwnerImportModal() {
+            document.getElementById('ownerImportModal').style.display = 'none';
+        }
+
+        function handleOwnerImportDrop(event) {
+            event.preventDefault();
+            document.getElementById('ownerImportDropZone').style.borderColor = 'rgba(255,215,0,0.35)';
+            const file = event.dataTransfer.files[0];
+            if (file) readOwnerImportFile(file);
+        }
+
+        function handleOwnerImportFile(event) {
+            const file = event.target.files[0];
+            if (file) readOwnerImportFile(file);
+        }
+
+        function readOwnerImportFile(file) {
+            if (file.size > MAX_FILE_SIZE) { alert(`File too large! Max ${formatFileSize(MAX_FILE_SIZE)}.`); return; }
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+            const badge = getFileBadge(file.name);
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                _ownerImportFileData = { name: file.name, size: file.size, dataUrl };
+
+                // Auto-detect type from extension
+                const ext = file.name.split('.').pop().toLowerCase();
+                let autoType = 'document';
+                if (['jpg','jpeg','png','gif','webp','svg','bmp','tiff'].includes(ext)) autoType = 'document';
+                else if (['ppt','pptx','odp'].includes(ext)) autoType = 'project';
+                else if (['xls','xlsx','csv','ods'].includes(ext)) autoType = 'task';
+
+                document.getElementById('ownerImportType').value  = autoType;
+                document.getElementById('ownerImportTitle').value = baseName;
+                document.getElementById('ownerImportDesc').value  = '';
+                document.getElementById('ownerImportLink').value  = '';
+
+                // Attachment preview chip
+                let previewHtml = '';
+                if (isImageFile(file.name)) {
+                    previewHtml = `<img src="${dataUrl}" alt="${escapeHtml(file.name)}" style="max-width:100%; max-height:120px; border-radius:8px; display:block; margin-bottom:8px;">`;
+                }
+                previewHtml += `<div style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-size:22px;">${getFileIcon(file.name)}</span>
+                    <div>
+                        <p style="margin:0; font-size:13px;">${escapeHtml(file.name)}</p>
+                        <p style="margin:0; font-size:11px; color:rgba(255,255,255,0.5);">${formatFileSize(file.size)}</p>
+                    </div>
+                    <span style="margin-left:auto;padding:2px 8px;border-radius:20px;background:${badge.bg};color:${badge.color};font-size:11px;font-weight:700;">${badge.label}</span>
+                </div>`;
+
+                document.getElementById('ownerImportAttachPreview').innerHTML = previewHtml;
+                document.getElementById('ownerImportAttachPreview').style.display = 'block';
+                document.getElementById('ownerImportFields').style.display = 'block';
+                document.getElementById('ownerImportConfirmBtn').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function confirmOwnerImport() {
+            if (!isOwner()) { alert('Access denied.'); return; }
+            const type  = document.getElementById('ownerImportType').value;
+            const title = document.getElementById('ownerImportTitle').value.trim();
+            const desc  = document.getElementById('ownerImportDesc').value.trim();
+            const link  = document.getElementById('ownerImportLink').value.trim();
+            if (!title) { alert('Please enter a title.'); return; }
+
+            const attachment = _ownerImportFileData
+                ? { fileName: _ownerImportFileData.name, fileSize: _ownerImportFileData.size, dataUrl: _ownerImportFileData.dataUrl, uploadedAt: new Date().toISOString() }
+                : null;
+
+            const items = JSON.parse(localStorage.getItem(PUBLIC_ITEMS_KEY) || '[]');
+            items.push({ id: Date.now().toString(), type, title, description: desc, link, attachment, createdAt: new Date().toISOString() });
+            localStorage.setItem(PUBLIC_ITEMS_KEY, JSON.stringify(items));
+            closeOwnerImportModal();
+            displayOwnerItems();
+            displayGallery();
+            alert('✅ Item imported and shared to the Gallery!');
+        }
+
+        // ── Placeholder stubs (kept for compatibility) ───────────────────────────
 
         function addProject() {
             alert('Add Project feature coming soon!');
