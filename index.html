@@ -1476,6 +1476,46 @@
                         </div>
                     </div>
                     <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin: 8px 0 16px;">Items you share here are visible to all logged-in users in the Gallery.</p>
+
+                    <!-- ── Registered Users ───────────────────────────── -->
+                    <div class="glass" style="padding: 20px; border-radius: 14px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <h3 style="color: white; margin: 0; font-size: 16px;">👥 Registered Users</h3>
+                            <span id="registeredCount" style="background: rgba(102,126,234,0.35); color: #c7d2fe; padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">0</span>
+                        </div>
+                        <div id="usersList" style="max-height: 260px; overflow-y: auto;"></div>
+                        <div id="usersListEmpty" class="empty-state" style="padding: 20px 0;">
+                            <p style="font-size: 13px;">No registered users on this device yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- ── Activity Log ───────────────────────────────── -->
+                    <div class="glass" style="padding: 20px; border-radius: 14px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <h3 style="color: white; margin: 0; font-size: 16px;">📋 Activity Log</h3>
+                            <button onclick="clearActivityLog()" style="background: rgba(255,0,0,0.15); border: 1px solid rgba(255,0,0,0.3); border-radius: 8px; color: #fca5a5; padding: 4px 12px; cursor: pointer; font-size: 12px;">Clear Log</button>
+                        </div>
+                        <div id="activityLog" style="max-height: 320px; overflow-y: auto;"></div>
+                        <div id="activityLogEmpty" class="empty-state" style="padding: 20px 0;">
+                            <p style="font-size: 13px;">No activity recorded on this device yet.</p>
+                        </div>
+                    </div>
+
+                    <!-- ── EmailJS Notice ─────────────────────────────── -->
+                    <div style="padding: 14px 18px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.2); border-radius: 12px; margin-bottom: 20px;">
+                        <p style="color: #fde68a; font-size: 13px; margin: 0 0 6px; font-weight: 700;">📧 Email Alerts (cross-device notifications)</p>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 12px; margin: 0; line-height: 1.6;">
+                            The activity log above only shows events from <em>this browser</em>. To get notified when anyone registers or logs in from any device, fill in the
+                            <strong style="color:rgba(255,255,255,0.8)">EMAILJS_SERVICE_ID</strong>,
+                            <strong style="color:rgba(255,255,255,0.8)">EMAILJS_TEMPLATE_ID</strong>,
+                            <strong style="color:rgba(255,255,255,0.8)">EMAILJS_PUBLIC_KEY</strong> and
+                            <strong style="color:rgba(255,255,255,0.8)">NOTIFY_EMAIL</strong> constants at the top of the &lt;script&gt; tag.
+                            Free account at <a href="https://emailjs.com" target="_blank" style="color:#c7d2fe;">emailjs.com</a> (200 emails/month).
+                        </p>
+                    </div>
+
+                    <!-- ── Shared Gallery Items ───────────────────────── -->
+                    <h3 style="color: white; font-size: 16px; margin: 0 0 14px;">🌐 Shared Gallery Items</h3>
                     <div id="ownerItemsList" style="margin-top: 10px;"></div>
                     <div class="empty-state" id="ownerItemsEmpty">
                         <p>You haven't shared anything yet. Click "+ Share to Gallery" to get started!</p>
@@ -1646,7 +1686,16 @@
         const TASKS_KEY = 'my_bracket_tasks';
         const NOTES_KEY = 'my_bracket_notes';
         const PUBLIC_ITEMS_KEY = 'my_bracket_public_items';
+        const ACTIVITY_LOG_KEY = 'my_bracket_activity_log';
         const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
+
+        // ── EmailJS config — fill these in to receive email alerts ──────────────
+        // Sign up free at https://emailjs.com, create a service + template, paste IDs here.
+        const EMAILJS_SERVICE_ID  = '';   // e.g. 'service_abc123'
+        const EMAILJS_TEMPLATE_ID = '';   // e.g. 'template_xyz456'
+        const EMAILJS_PUBLIC_KEY  = '';   // e.g. 'user_XXXXXXXXX'
+        const NOTIFY_EMAIL        = '';   // your email, e.g. 'darian@mybracket.com'
+        // ────────────────────────────────────────────────────────────────────────
 
         // Owner credentials — only this account sees the Owner Panel tab
         const OWNER_EMAIL = 'darian@mybracket.com';
@@ -1655,6 +1704,51 @@
         function isOwner() {
             const u = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
             return u && u.email === OWNER_EMAIL;
+        }
+
+        // ── Activity logging ─────────────────────────────────────────────────────
+        function logActivity(type, user) {
+            // type: 'register' | 'login'
+            const log = JSON.parse(localStorage.getItem(ACTIVITY_LOG_KEY) || '[]');
+            log.unshift({
+                type,
+                name:  user.name,
+                email: user.email,
+                id:    user.id,
+                ts:    new Date().toISOString()
+            });
+            // Keep last 500 entries
+            if (log.length > 500) log.length = 500;
+            localStorage.setItem(ACTIVITY_LOG_KEY, JSON.stringify(log));
+            sendEmailAlert(type, user);
+        }
+
+        function sendEmailAlert(type, user) {
+            if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) return;
+            // Load EmailJS SDK on first use
+            if (!window.emailjs) {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+                s.onload = () => {
+                    emailjs.init(EMAILJS_PUBLIC_KEY);
+                    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                        event_type: type === 'register' ? '🆕 New Registration' : '🔑 Login',
+                        user_name:  user.name,
+                        user_email: user.email,
+                        timestamp:  new Date().toLocaleString(),
+                        to_email:   NOTIFY_EMAIL
+                    });
+                };
+                document.head.appendChild(s);
+            } else {
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    event_type: type === 'register' ? '🆕 New Registration' : '🔑 Login',
+                    user_name:  user.name,
+                    user_email: user.email,
+                    timestamp:  new Date().toLocaleString(),
+                    to_email:   NOTIFY_EMAIL
+                });
+            }
         }
 
         function initDatabase() {
@@ -1997,6 +2091,7 @@
                 name: user.name
             }));
 
+            logActivity('login', user);
             showDashboard();
         }
 
@@ -2035,6 +2130,7 @@
                 name: newUser.name
             }));
 
+            logActivity('register', newUser);
             showDashboard();
         }
 
@@ -2094,7 +2190,7 @@
             else if (tab === 'notes')      displayNotes();
             else if (tab === 'uploads')    displayFiles();
             else if (tab === 'gallery')    displayGallery();
-            else if (tab === 'ownerPanel') displayOwnerItems();
+            else if (tab === 'ownerPanel') { displayOwnerItems(); displayUsersActivity(); }
         }
 
         // Update statistics
@@ -2470,6 +2566,75 @@
             localStorage.setItem(PUBLIC_ITEMS_KEY, JSON.stringify(items));
             displayOwnerItems();
             displayGallery();
+        }
+
+        // ── USERS & ACTIVITY LOG ─────────────────────────────────────────────────
+
+        function displayUsersActivity() {
+            // Registered users
+            const users = JSON.parse(localStorage.getItem(DB_KEY) || '[]')
+                .filter(u => u.email !== OWNER_EMAIL && u.email !== 'demo@example.com');
+            const usersList   = document.getElementById('usersList');
+            const usersEmpty  = document.getElementById('usersListEmpty');
+            const countBadge  = document.getElementById('registeredCount');
+            countBadge.textContent = users.length;
+
+            if (users.length === 0) {
+                usersList.innerHTML = '';
+                usersEmpty.style.display = 'block';
+            } else {
+                usersEmpty.style.display = 'none';
+                usersList.innerHTML = users.map(u => `
+                    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+                        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgba(102,126,234,0.6),rgba(118,75,162,0.6));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">
+                            ${escapeHtml((u.name || u.email)[0].toUpperCase())}
+                        </div>
+                        <div style="flex:1;min-width:0;">
+                            <p style="margin:0;color:white;font-size:14px;font-weight:600;">${escapeHtml(u.name)}</p>
+                            <p style="margin:0;color:rgba(255,255,255,0.55);font-size:12px;">${escapeHtml(u.email)}</p>
+                        </div>
+                        <span style="background:rgba(16,185,129,0.2);color:#a7f3d0;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;">Registered</span>
+                    </div>
+                `).join('');
+            }
+
+            // Activity log
+            const log      = JSON.parse(localStorage.getItem(ACTIVITY_LOG_KEY) || '[]');
+            const logEl    = document.getElementById('activityLog');
+            const logEmpty = document.getElementById('activityLogEmpty');
+
+            if (log.length === 0) {
+                logEl.innerHTML = '';
+                logEmpty.style.display = 'block';
+            } else {
+                logEmpty.style.display = 'none';
+                logEl.innerHTML = log.map(entry => {
+                    const isReg   = entry.type === 'register';
+                    const bg      = isReg ? 'rgba(102,126,234,0.2)' : 'rgba(16,185,129,0.15)';
+                    const color   = isReg ? '#c7d2fe' : '#a7f3d0';
+                    const icon    = isReg ? '🆕' : '🔑';
+                    const label   = isReg ? 'Registered' : 'Logged in';
+                    const date    = new Date(entry.ts);
+                    const dateStr = date.toLocaleDateString();
+                    const timeStr = date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+                    return `
+                        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+                            <span style="font-size:18px;flex-shrink:0;">${icon}</span>
+                            <div style="flex:1;min-width:0;">
+                                <p style="margin:0;color:white;font-size:13px;font-weight:600;">${escapeHtml(entry.name)} <span style="color:rgba(255,255,255,0.5);font-weight:400;font-size:12px;">${escapeHtml(entry.email)}</span></p>
+                                <p style="margin:2px 0 0;color:rgba(255,255,255,0.45);font-size:11px;">${dateStr} at ${timeStr}</p>
+                            </div>
+                            <span style="background:${bg};color:${color};padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;">${label}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function clearActivityLog() {
+            if (!confirm('Clear the entire activity log?')) return;
+            localStorage.removeItem(ACTIVITY_LOG_KEY);
+            displayUsersActivity();
         }
 
         // Render a downloadable/previewable attachment chip
